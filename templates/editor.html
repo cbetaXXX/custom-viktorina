@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор — Custom Viktorina</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <link rel="stylesheet" href="/static/css/editor.css">
+</head>
+<body>
+  <header class="editor-header">
+    <div class="editor-brand">
+      <h1>Конструктор викторин</h1>
+      <span id="editor-status" class="muted">Загрузка…</span>
+    </div>
+    <div class="editor-actions">
+      <button id="new-pack" type="button">Новый пак</button>
+      <button id="save-pack" type="button" disabled>Сохранить пак</button>
+      <button id="export-pack" type="button" disabled>Экспорт JSON</button>
+      <label class="file-button">
+        Импорт JSON
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="editor-layout">
+    <aside class="pack-sidebar">
+      <div class="sidebar-head">
+        <h2>Паки</h2>
+        <button id="duplicate-pack" type="button" disabled>Дублировать</button>
+      </div>
+      <div id="pack-list" class="pack-list"></div>
+      <button id="delete-pack" type="button" class="danger-button" disabled>Удалить пак</button>
+    </aside>
+
+    <section class="editor-main">
+      <div id="empty-state" class="empty-state">
+        Выберите пак слева или создайте новый.
+      </div>
+
+      <div id="pack-editor" hidden>
+        <section class="panel">
+          <h2>Пак</h2>
+          <div class="field-grid">
+            <label>Название
+              <input id="pack-title" type="text" maxlength="120" required>
+            </label>
+            <label>Описание
+              <textarea id="pack-description" rows="2"></textarea>
+            </label>
+            <label>Цена по умолчанию
+              <input id="pack-default-price" type="number" min="1" step="1">
+            </label>
+            <label>Штраф за неверный
+              <input id="pack-penalty" type="number" min="0" step="1">
+            </label>
+            <label>Таймер, сек
+              <input id="pack-timer" type="number" min="1" step="1">
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>Вопросы</h2>
+            <button id="add-question" type="button">Добавить вопрос</button>
+          </div>
+          <div id="question-list" class="question-list"></div>
+
+          <div id="question-form" class="question-form" hidden>
+            <h3>Вопрос <span id="question-number"></span></h3>
+            <label>Текст вопроса
+              <textarea id="q-text" rows="3"></textarea>
+            </label>
+            <div class="field-grid">
+              <label>Цена
+                <input id="q-price" type="number" min="1" step="1">
+              </label>
+              <label>Категория
+                <input id="q-category" type="text" maxlength="80">
+              </label>
+            </div>
+            <label>Правильный ответ (виден только ведущему)
+              <input id="q-answer" type="text" maxlength="200">
+            </label>
+
+            <div class="image-row">
+              <label class="file-button">
+                Картинка вопроса
+                <input id="q-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+              <span id="q-image-status" class="muted">не загружена</span>
+              <button id="q-image-remove" type="button">Убрать</button>
+            </div>
+
+            <div class="image-row">
+              <label class="file-button">
+                Фон вопроса
+                <input id="q-bg-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+              <span id="q-bg-status" class="muted">наследуется от темы</span>
+              <button id="q-bg-remove" type="button">Убрать фон</button>
+            </div>
+
+            <label>Выравнивание текста вопроса
+              <select id="q-align">
+                <option value="">Как в теме</option>
+                <option value="center">По центру</option>
+                <option value="left">Слева</option>
+              </select>
+            </label>
+
+            <div class="question-actions">
+              <button id="move-up" type="button">↑ Выше</button>
+              <button id="move-down" type="button">↓ Ниже</button>
+              <button id="delete-question" type="button" class="danger-button">Удалить вопрос</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Оформление</h2>
+          <div id="preset-grid" class="preset-grid"></div>
+
+          <div class="theme-controls">
+            <label>Тип фона
+              <select id="bg-type">
+                <option value="color">Цвет</option>
+                <option value="image">Картинка</option>
+              </select>
+            </label>
+            <label>Цвет фона
+              <input id="bg-color" type="color">
+            </label>
+            <label class="file-button">
+              Фоновое изображение
+              <input id="bg-image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <button id="bg-remove" type="button">Убрать фон-картинку</button>
+            <label>Затемнение фона
+              <input id="bg-overlay" type="range" min="0.55" max="0.95" step="0.01">
+            </label>
+            <label>Цвет текста
+              <input id="color-text" type="color">
+            </label>
+            <label>Акцент
+              <input id="color-accent" type="color">
+            </label>
+            <label>Фон карточек
+              <input id="color-card-bg" type="color">
+            </label>
+            <label>Текст карточек
+              <input id="color-card-text" type="color">
+            </label>
+            <label>Таймер
+              <input id="color-timer" type="color">
+            </label>
+            <label>Шрифт
+              <select id="font-family">
+                <option value="sans">Sans</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Mono</option>
+              </select>
+            </label>
+            <label>Масштаб текста
+              <input id="font-scale" type="range" min="0.8" max="1.5" step="0.05">
+            </label>
+            <label>Выравнивание вопроса
+              <select id="theme-align">
+                <option value="center">По центру</option>
+                <option value="left">Слева</option>
+              </select>
+            </label>
+            <label>Положение картинки
+              <select id="image-position">
+                <option value="right">Справа</option>
+                <option value="below">Снизу</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="theme-errors" class="theme-errors" hidden></div>
+
+          <div class="preview-wrap">
+            <h3>Превью проектора</h3>
+            <div id="preview" class="projector-preview">
+              <div id="preview-bg" class="theme-background" hidden></div>
+              <div class="preview-top">
+                <span id="preview-pack">Пак</span>
+                <span id="preview-timer">30</span>
+              </div>
+              <div id="preview-meta" class="preview-meta"></div>
+              <div id="preview-question" class="preview-question">Текст вопроса</div>
+              <div class="preview-players">
+                <div class="preview-player"><span>Игрок 1</span><strong>0</strong></div>
+                <div class="preview-player"><span>Игрок 2</span><strong>0</strong></div>
+                <div class="preview-player"><span>Игрок 3</span><strong>0</strong></div>
+              </div>
+              <div id="preview-watermark" class="preview-watermark">created by cbetaXXX</div>
+            </div>
+          </div>
+
+          <p class="watermark-note">
+            Водяной знак задаётся глобально и не отключается ни одним пресетом или настройкой темы.
+            Он всегда виден на проекторе.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/static/js/editor.js"></script>
+</body>
+</html>

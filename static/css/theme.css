@@ -1,0 +1,42 @@
+:root {
+  --timer: #ffd400;
+  --card-text: #ffffff;
+  --theme-overlay: 0.55;
+}
+
+.theme-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.theme-background::after {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--theme-overlay));
+  content: "";
+}
+
+.projector {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.projector-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.projector-preview .theme-background {
+  position: absolute;
+  border-radius: inherit;
+}
+
+.projector-preview > :not(.theme-background) {
+  position: relative;
+  z-index: 1;
+}

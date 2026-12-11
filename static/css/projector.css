@@ -1,0 +1,287 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.projector {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.4vh, 1.2rem);
+  padding: clamp(1rem, 2.2vw, 2.4rem) clamp(1.2rem, 3vw, 3rem) 3.2rem;
+  background: var(--bg);
+}
+
+.projector-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pack-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.pack-title {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.question-meta {
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+
+.timer {
+  color: var(--timer, var(--accent));
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timer.is-low {
+  color: var(--danger);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.lobby h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+}
+
+.lobby p {
+  max-width: 75ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.lobby .muted {
+  color: var(--text);
+}
+
+.question-text {
+  margin: 0;
+  max-width: 96vw;
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.question-text.is-long {
+  font-size: clamp(1.5rem, 3.5vw, 3.3rem);
+}
+
+.question-image-wrap {
+  display: flex;
+  justify-content: center;
+  max-height: 34vh;
+}
+
+.question-image-wrap img {
+  max-width: 80vw;
+  max-height: 34vh;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.buzzer-indicator {
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--ok);
+  border-radius: 999px;
+  color: var(--ok);
+  font-size: clamp(1.1rem, 2.3vw, 2rem);
+  font-weight: 800;
+}
+
+.buzzer-indicator.is-answering {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.answer-stage {
+  gap: 0.6rem;
+}
+
+.answer-label {
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.answer-text {
+  max-width: 95vw;
+  color: var(--accent);
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.answer-result {
+  color: var(--text);
+  font-size: clamp(1rem, 2vw, 1.8rem);
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.2vw, 1.2rem);
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: clamp(4.2rem, 9vh, 6rem);
+  padding: clamp(0.6rem, 1.2vh, 1rem);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.player-card.is-winner {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.player-card.is-locked {
+  opacity: 0.45;
+}
+
+.player-card-main {
+  min-width: 0;
+}
+
+.player-name {
+  overflow: hidden;
+  color: var(--card-text, var(--text));
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-status {
+  color: var(--muted);
+  font-size: clamp(0.7rem, 1vw, 0.95rem);
+}
+
+.player-card.is-winner .player-status {
+  color: var(--accent);
+}
+
+.player-card.is-locked .player-status {
+  color: var(--danger);
+}
+
+.player-score {
+  color: var(--accent);
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.podium {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(60rem, 90vw);
+}
+
+.podium-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+}
+
+.podium-row.place-1 {
+  border-color: var(--accent);
+}
+
+.podium-place {
+  color: var(--accent);
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  font-weight: 800;
+}
+
+.podium-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-score {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.watermark {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(0.7rem, env(safe-area-inset-bottom));
+  z-index: 100;
+  color: var(--watermark-color, rgba(255, 255, 255, 0.45));
+  font-size: clamp(0.6rem, 0.8vw, 0.8rem);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.connection-banner {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 110;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .players {
+    grid-template-columns: 1fr;
+  }
+}

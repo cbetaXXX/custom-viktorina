@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проектор — Custom Viktorina</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/projector.css">
+  <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+<body>
+  <div id="theme-background" class="theme-background" hidden></div>
+  <main id="projector" class="projector" data-state="IDLE">
+    <header class="projector-header">
+      <div class="pack-line">
+        <span id="pack-title" class="pack-title">Custom Viktorina</span>
+        <span id="question-meta" class="question-meta"></span>
+      </div>
+      <div id="timer" class="timer" aria-live="polite" hidden>--</div>
+    </header>
+
+    <section id="lobby" class="stage lobby">
+      <h2>Викторина начинается</h2>
+      <p>Ведущий показывает вопрос. Когда откроется приём ответов, нажмите кнопку первым. За верный ответ — баллы, за неверный — блокировка до конца вопроса.</p>
+      <p id="lobby-hint" class="muted">Ожидание выбора пака ведущим.</p>
+    </section>
+
+    <section id="question-stage" class="stage question-stage" hidden>
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="question-image-wrap" class="question-image-wrap" hidden>
+        <img id="question-image" alt="Изображение к вопросу">
+      </div>
+      <div id="buzzer-indicator" class="buzzer-indicator" hidden></div>
+    </section>
+
+    <section id="answer-stage" class="stage answer-stage" hidden>
+      <div class="answer-label">Правильный ответ</div>
+      <div id="answer-text" class="answer-text"></div>
+      <div id="answer-result" class="answer-result"></div>
+    </section>
+
+    <section id="podium-stage" class="stage podium-stage" hidden>
+      <h2>Итоги игры</h2>
+      <div id="podium" class="podium"></div>
+    </section>
+
+    <section id="players" class="players" aria-label="Игроки"></section>
+
+    <div id="watermark" class="watermark">created by cbetaXXX</div>
+    <div id="connection-banner" class="connection-banner" hidden>Нет связи с сервером</div>
+  </main>
+  <script type="module" src="/static/js/projector.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пульт ведущего — Custom Viktorina</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/host.css">
+</head>
+<body>
+  <header class="host-header">
+    <div class="host-brand">
+      <h1>Пульт ведущего</h1>
+      <span id="connection-status" class="connection">Соединение…</span>
+    </div>
+    <div class="pack-picker">
+      <label for="pack-select">Пак вопросов</label>
+      <select id="pack-select" disabled>
+        <option value="">Загрузка…</option>
+      </select>
+      <button id="start-game" disabled>Начать игру</button>
+    </div>
+  </header>
+
+  <main class="host-layout">
+    <section class="host-status">
+      <div class="host-status-top">
+        <span id="phase-badge" class="phase-badge">IDLE</span>
+        <span id="host-pack-title" class="muted">Пак не выбран</span>
+        <span id="host-timer" class="host-timer" hidden></span>
+      </div>
+      <div id="question-preview" class="question-preview" hidden>
+        <div id="host-question-meta" class="question-meta"></div>
+        <h2 id="host-question-text"></h2>
+        <div id="host-correct-answer" class="correct-answer"></div>
+      </div>
+      <div id="host-reveal" class="reveal-box" hidden></div>
+    </section>
+
+    <section id="host-players" class="host-players" aria-label="Игроки"></section>
+
+    <section class="host-actions" aria-label="Управление игрой">
+      <div class="action-group">
+        <button id="show-question" disabled>Показать вопрос</button>
+        <button id="open-buzzer" disabled>Открыть приём ответов</button>
+        <button id="reset-buzzers" disabled>Сбросить кнопки</button>
+        <button id="next-question" disabled>Следующий вопрос</button>
+        <button id="finish-game" disabled>Итоги игры</button>
+        <button id="reopen-question" disabled>Вернуть вопрос</button>
+        <button id="new-game" disabled>Новая игра</button>
+      </div>
+      <div class="action-group verdict-group">
+        <button id="verdict-correct" class="verdict-correct" disabled>Верно</button>
+        <button id="verdict-wrong" class="verdict-wrong" disabled>Неверно</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <dialog id="new-game-dialog" class="new-game-dialog">
+    <h2>Новая игра</h2>
+    <p>Счёт и блокировки будут сброшены. Что делать с именами игроков?</p>
+    <div class="dialog-actions">
+      <button type="button" data-keep="true">Те же игроки</button>
+      <button type="button" data-keep="false">Новые игроки</button>
+      <button type="button" id="cancel-new-game">Отмена</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/js/host.js"></script>
+</body>
+</html>

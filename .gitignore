@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environment (real secrets stay out of Git)
+.env
+.env.*
+!.env.example
+
+# Temporary files and local editor backups
+*.tmp
+*.bak
+*.orig
+*~
+
+# OS noise
+.DS_Store
+Thumbs.db
