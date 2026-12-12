@@ -26,6 +26,8 @@ const qText = $("#q-text");
 const qPrice = $("#q-price");
 const qCategory = $("#q-category");
 const qAnswer = $("#q-answer");
+const qHasAnswer = $("#q-has-answer");
+const qAnswerLabel = $("#q-answer-label");
 const qImage = $("#q-image");
 const qImageStatus = $("#q-image-status");
 const qImageRemove = $("#q-image-remove");
@@ -113,6 +115,25 @@ async function api(path, options = {}) {
 
 function currentQuestion() {
   return current?.questions?.[selectedQuestion] || null;
+}
+
+function draftIssues() {
+  if (!current) return ["Пак не выбран"];
+  const issues = [];
+  if (!current.title.trim()) issues.push("Введите название пака");
+  if (!current.questions.length) issues.push("Добавьте хотя бы один вопрос");
+  current.questions.forEach((question, index) => {
+    if (!question.text.trim()) issues.push(`Вопрос ${index + 1}: пустой текст`);
+    if (question.answer !== null && !question.answer.trim()) {
+      issues.push(
+        `Вопрос ${index + 1}: заполните ответ или выключите «У вопроса есть готовый ответ»`
+      );
+    }
+    if (!(Number(question.price) > 0)) {
+      issues.push(`Вопрос ${index + 1}: цена должна быть больше нуля`);
+    }
+  });
+  return issues;
 }
 
 function mediaUrl(filename) {
@@ -266,7 +287,11 @@ function renderQuestionForm() {
   setInputValue(qText, question.text);
   setInputValue(qPrice, question.price);
   setInputValue(qCategory, question.category || "");
-  setInputValue(qAnswer, question.answer);
+  const hasAnswer = question.answer !== null;
+  qHasAnswer.checked = hasAnswer;
+  qAnswer.disabled = !hasAnswer;
+  qAnswerLabel.classList.toggle("is-disabled", !hasAnswer);
+  setInputValue(qAnswer, question.answer || "");
   qImageStatus.textContent = question.image ? "загружена" : "не загружена";
   qBgStatus.textContent = question.background_image ? "загружен" : "наследуется от темы";
   qAlign.value = question.text_align || "";
@@ -363,6 +388,11 @@ async function newPack() {
 
 async function savePack() {
   if (!current) return;
+  const issues = draftIssues();
+  if (issues.length) {
+    showToast(issues[0], true);
+    return;
+  }
   try {
     current.questions.forEach((question, index) => {
       question.order = index + 1;
@@ -460,8 +490,24 @@ qCategory.addEventListener("input", () => {
 });
 qAnswer.addEventListener("input", () => {
   const question = currentQuestion();
-  if (!question) return;
+  if (!question || question.answer === null) return;
   question.answer = qAnswer.value;
+  markDirty();
+});
+qHasAnswer.addEventListener("change", () => {
+  const question = currentQuestion();
+  if (!question) return;
+  if (qHasAnswer.checked) {
+    question.answer = qAnswer.value || "";
+    qAnswer.disabled = false;
+    qAnswerLabel.classList.remove("is-disabled");
+    qAnswer.focus();
+  } else {
+    question.answer = null;
+    qAnswer.value = "";
+    qAnswer.disabled = true;
+    qAnswerLabel.classList.add("is-disabled");
+  }
   markDirty();
 });
 qAlign.addEventListener("change", () => {

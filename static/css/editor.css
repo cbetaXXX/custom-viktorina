@@ -155,6 +155,23 @@ label {
   font-size: 0.85rem;
 }
 
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+label.is-disabled {
+  opacity: 0.45;
+}
+
 input,
 textarea,
 select {

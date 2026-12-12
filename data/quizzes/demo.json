@@ -65,6 +65,17 @@
       "image": null,
       "background_image": null,
       "text_align": null
+    },
+    {
+      "id": "q4",
+      "order": 4,
+      "text": "Назовите любой язык программирования.",
+      "price": 100,
+      "answer": null,
+      "category": "Открытый вопрос",
+      "image": null,
+      "background_image": null,
+      "text_align": null
     }
   ]
 }

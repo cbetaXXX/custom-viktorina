@@ -65,18 +65,28 @@ class Question(_Model):
     order: int = Field(default=1, ge=1)
     text: str = Field(min_length=1)
     price: int = Field(default=100, gt=0)
-    answer: str = Field(min_length=1)
+    answer: str | None = None
     category: str | None = None
     image: str | None = None
     background_image: str | None = None
     text_align: Literal["center", "left"] | None = None
 
-    @field_validator("text", "answer")
+    @field_validator("text")
     @classmethod
-    def not_blank(cls, value: str) -> str:
+    def text_not_blank(cls, value: str) -> str:
         value = value.strip()
         if not value:
-            raise ValueError("Поле не может быть пустым")
+            raise ValueError("Текст вопроса не может быть пустым")
+        return value
+
+    @field_validator("answer")
+    @classmethod
+    def answer_not_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        if not value:
+            raise ValueError("Ответ не может быть пустым; оставьте null, если ответа нет")
         return value
 
 

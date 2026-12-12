@@ -29,6 +29,12 @@ def test_question_requires_text_and_answer() -> None:
         Question(text="Вопрос", answer="   ")
 
 
+def test_question_without_answer_is_allowed() -> None:
+    question = Question(text="Открытый вопрос", answer=None)
+    assert question.answer is None
+    assert question.text == "Открытый вопрос"
+
+
 def test_question_price_positive() -> None:
     with pytest.raises(ValidationError):
         Question(text="Вопрос", answer="Ответ", price=0)

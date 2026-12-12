@@ -195,6 +195,14 @@
 
 ---
 
+## Post-release: выбор готового ответа
+
+- [x] T092 Сделать `Question.answer` необязательным (`str | None`) в `app/models.py`; пустая строка по-прежнему запрещена, `null` разрешён — проверка: `tests/test_models.py` и `tests/test_no_answer.py`.
+- [x] T093 Добавить `has_answer` в снапшот вопроса в `app/game/snapshot.py`; для `answer=null` оставлять `correct_answer=null` — проверка: `test_no_answer.py`.
+- [x] T094 Добавить в `templates/editor.html` и `static/js/editor.js` переключатель «У вопроса есть готовый ответ», отключение поля и клиентскую проверку пустого ответа — проверка: ручная проверка редактора.
+- [x] T095 Показывать «Ответ не предусмотрен» на проекторе и «не задан» на пульте в `static/js/projector.js` и `static/js/host.js`; добавить открытый вопрос в `data/quizzes/demo.json` — проверка: ручная игра.
+- [x] T096 Обновить `README.md`, `spec.md`, `plan.md`, шаблон/справку скилла и провести браузерную приёмку — проверка: `validate_pack.py`, `pytest`, проектор и пульт.
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -255,6 +263,7 @@
 | T055–T063 | FR-070–FR-075, SC-007, SC-012, US2 |
 | T064–T083 | FR-010–FR-022, FR-090–FR-099, SC-013–SC-016, US3 |
 | T084–T091 | SC-001–SC-016, конституция V, финальная приёмка |
+| T092–T096 | FR-013a, вопросы с готовым ответом и без, скилл и демо-пак |
 
 ## Notes
 

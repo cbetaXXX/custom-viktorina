@@ -131,7 +131,10 @@ function renderAnswer(snapshot) {
   setHidden(answerStage, !visible);
   if (!visible) return;
 
-  answerText.textContent = snapshot.question?.correct_answer || "—";
+  answerText.textContent =
+    snapshot.question?.has_answer === false
+      ? "Ответ не предусмотрен"
+      : snapshot.question?.correct_answer || "—";
   const reveal = snapshot.reveal;
   if (!reveal) {
     answerResult.textContent = "Ответ раскрыт";

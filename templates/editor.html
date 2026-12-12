@@ -82,7 +82,11 @@
                 <input id="q-category" type="text" maxlength="80">
               </label>
             </div>
-            <label>Правильный ответ (виден только ведущему)
+            <label class="checkbox-row">
+              <input id="q-has-answer" type="checkbox" checked>
+              У вопроса есть готовый ответ
+            </label>
+            <label id="q-answer-label">Правильный ответ (виден только ведущему)
               <input id="q-answer" type="text" maxlength="200">
             </label>
 

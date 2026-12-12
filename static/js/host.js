@@ -224,7 +224,10 @@ function renderQuestion(snapshot) {
   if (question.category) parts.splice(1, 0, question.category);
   questionMeta.textContent = parts.join(" · ");
   questionText.textContent = question.text;
-  correctAnswer.textContent = `Ответ: ${question.correct_answer || "—"}`;
+  correctAnswer.textContent =
+    question.has_answer === false
+      ? "Ответ: не задан — ведущий судит вручную"
+      : `Ответ: ${question.correct_answer || "—"}`;
 }
 
 function renderReveal(snapshot) {

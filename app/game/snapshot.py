@@ -43,6 +43,7 @@ def build_snapshot(
             "image_url": _media_url(pack.id, source.image),
             "background_url": _media_url(pack.id, source.background_image),
             "text_align": source.text_align,
+            "has_answer": source.answer is not None,
             "correct_answer": source.answer if answer_visible else None,
             "answer_visible": answer_visible,
         }

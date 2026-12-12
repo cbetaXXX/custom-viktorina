@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "new-pack",
+  "title": "Новый пак",
+  "description": "Замените описание и вопросы.",
+  "default_price": 100,
+  "penalty": 0,
+  "timer_seconds": 30,
+  "theme": {
+    "preset": "stage-deep",
+    "background": {
+      "type": "color",
+      "value": "#071A33",
+      "image": null,
+      "overlay": 0.0
+    },
+    "colors": {
+      "text": "#F8FBFF",
+      "accent": "#00E5FF",
+      "card_bg": "#0E2A4A",
+      "card_text": "#F8FBFF",
+      "timer": "#00E5FF"
+    },
+    "typography": {
+      "font": "sans",
+      "scale": 1.0
+    },
+    "question": {
+      "align": "center",
+      "image_position": "right"
+    }
+  },
+  "created_at": "2026-12-13T00:00:00Z",
+  "updated_at": "2026-12-13T00:00:00Z",
+  "questions": [
+    {
+      "id": "q1",
+      "order": 1,
+      "text": "Первый вопрос?",
+      "price": 100,
+      "answer": "Первый ответ",
+      "category": "Категория",
+      "image": null,
+      "background_image": null,
+      "text_align": null
+    },
+    {
+      "id": "q2",
+      "order": 2,
+      "text": "Второй вопрос?",
+      "price": 200,
+      "answer": "Второй ответ",
+      "category": "Категория",
+      "image": null,
+      "background_image": null,
+      "text_align": null
+    },
+    {
+      "id": "q3",
+      "order": 3,
+      "text": "Открытый вопрос без готового ответа?",
+      "price": 100,
+      "answer": null,
+      "category": "Открытый вопрос",
+      "image": null,
+      "background_image": null,
+      "text_align": null
+    }
+  ]
+}
